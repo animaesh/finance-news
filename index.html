@@ -19,7 +19,7 @@ article { padding:10px 0; border-bottom:1px solid var(--line); } article a { col
 .row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; } .row button { padding:8px 14px; border-radius:8px; border:0; background:var(--acc); color:#fff; font:inherit; } .row .ghost { background:var(--chip); color:var(--fg); }
 </style></head><body><main>
 <h1>Canadian &amp; US retail banking news</h1>
-<div class="sub">Updated 2026-12-12 20:40 · 300 items · headlines link to the original publishers</div>
+<div class="sub">Updated 2026-12-12 20:47 · 300 items · headlines link to the original publishers</div>
 <details class="req"><summary>Request a feature</summary>
 <p class="sub" id="req-setup" hidden>One-time setup on this device: paste a GitHub token limited to Issues on the app repo. It is stored only in this browser, never on the page.</p>
 <input id="req-token" placeholder="GitHub token (fine-grained, Issues: read and write)" type="password" autocapitalize="off" autocomplete="off" hidden>
@@ -51,8 +51,7 @@ document.querySelectorAll('.chip').forEach(function (c) {
     var token = get("fa_token") || $("req-token").value.trim(), text = $("req-text").value.trim(), out = $("req-out");
     if (!token) { out.textContent = "Paste your GitHub token first."; return; }
     if (!text) { out.textContent = "Type a request first."; return; }
-    var lines = text.split("
-"), title = lines[0].slice(0, 80), body = text.length > title.length ? text : "";
+    var lines = text.split("\n"), title = lines[0].slice(0, 80), body = text.length > title.length ? text : "";
     out.textContent = "Creating ticket...";
     fetch("https://api.github.com/repos/" + REPO + "/issues", {
       method: "POST",
